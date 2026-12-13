@@ -17,32 +17,32 @@ export const PortfolioSection: React.FC = () => {
     : PROJECTS_DATA.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="projects" className="py-24 bg-cream-100 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="py-14 sm:py-20 lg:py-24 bg-cream-100 relative overflow-hidden">
+      <div className="container-luxury px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-cream-400 pb-8">
-          <div className="space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400 block">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 border-b border-cream-400 pb-6 sm:pb-8 gap-4">
+          <div className="space-y-2.5 sm:space-y-3">
+            <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-gold-400 block">
               OUR PROJECTS
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-900 leading-tight">
-              Spaces We've Built With Purpose.
+            <h2 className="font-serif fluid-section-title font-bold text-charcoal-900">
+              Spaces We&apos;ve Built With Purpose.
             </h2>
           </div>
-          <p className="mt-4 md:mt-0 text-sm sm:text-base text-charcoal-800/80 max-w-md">
+          <p className="text-sm sm:text-base text-charcoal-800/80 max-w-md">
             Explore our architectural portfolio spanning modern villas, private family residences, and commercial developments.
           </p>
         </div>
 
         {/* Filter Category Tabs */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-12">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-8 sm:mb-12">
           {categories.map((cat) => {
             const isActive = activeCategory === cat;
             return (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`text-xs uppercase tracking-wider font-semibold px-5 py-2.5 rounded-full transition-all duration-300 ${
+                className={`min-h-[42px] text-xs uppercase tracking-wider font-semibold px-4 sm:px-5 py-2 rounded-full transition-all duration-300 ${
                   isActive
                     ? 'bg-charcoal-900 text-white shadow-md border border-gold-400/40'
                     : 'bg-white text-charcoal-800 border border-cream-400 hover:border-gold-400 hover:text-gold-400'
@@ -54,8 +54,8 @@ export const PortfolioSection: React.FC = () => {
           })}
         </div>
 
-        {/* Portfolio Masonry / Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Portfolio Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredProjects.map((project, idx) => (
             <div
               key={project.id}
@@ -64,11 +64,12 @@ export const PortfolioSection: React.FC = () => {
             >
               <div>
                 {/* Project Image Container */}
-                <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-cream-200">
+                <div className="relative h-56 sm:h-64 md:h-72 w-full overflow-hidden bg-cream-200">
                   <Image
                     src={project.image}
                     alt={project.title}
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transform group-hover:scale-110 transition-transform duration-700"
                   />
                   {/* Overlay on hover */}
@@ -80,26 +81,26 @@ export const PortfolioSection: React.FC = () => {
                   </div>
 
                   {/* Gold Project Number Badge */}
-                  <span className="absolute top-4 left-4 font-serif text-xs font-bold text-white bg-charcoal-900/80 px-3 py-1 rounded backdrop-blur-md border border-gold-400/30">
+                  <span className="absolute top-3.5 left-3.5 font-serif text-xs font-bold text-white bg-charcoal-900/80 px-3 py-1 rounded backdrop-blur-md border border-gold-400/30">
                     0{idx + 1}
                   </span>
 
-                  <span className="absolute top-4 right-4 text-[10px] font-semibold uppercase tracking-wider text-charcoal-900 bg-cream-100 px-2.5 py-1 rounded border border-cream-400">
+                  <span className="absolute top-3.5 right-3.5 text-[10px] font-semibold uppercase tracking-wider text-charcoal-900 bg-cream-100 px-2.5 py-1 rounded border border-cream-400">
                     {project.category}
                   </span>
                 </div>
 
                 {/* Info Container */}
-                <div className="p-6 space-y-2">
-                  <div className="flex items-center justify-between text-xs text-gold-400 font-semibold">
-                    <div className="flex items-center space-x-1">
-                      <MapPin className="w-3.5 h-3.5" />
-                      <span>{project.location}</span>
+                <div className="p-5 sm:p-6 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs text-gold-400 font-semibold">
+                    <div className="flex items-center space-x-1 min-w-0">
+                      <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
+                      <span className="truncate">{project.location}</span>
                     </div>
-                    <span>{project.year}</span>
+                    <span className="flex-shrink-0">{project.year}</span>
                   </div>
 
-                  <h3 className="font-serif text-xl font-bold text-charcoal-900 group-hover:text-gold-400 transition-colors">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-charcoal-900 group-hover:text-gold-400 transition-colors">
                     {project.title}
                   </h3>
 
@@ -110,7 +111,7 @@ export const PortfolioSection: React.FC = () => {
               </div>
 
               {/* Card Footer */}
-              <div className="px-6 pb-6 pt-3 border-t border-cream-400/50 flex items-center justify-between text-xs font-semibold uppercase text-charcoal-900 group-hover:text-gold-400">
+              <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 border-t border-cream-400/50 flex items-center justify-between text-xs font-semibold uppercase text-charcoal-900 group-hover:text-gold-400">
                 <span>{project.builtUpArea}</span>
                 <span className="flex items-center space-x-1">
                   <span>Explore</span>

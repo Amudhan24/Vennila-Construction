@@ -64,20 +64,20 @@ export const WhyVennila: React.FC = () => {
   };
 
   return (
-    <section id="why-vennila" className="py-24 bg-cream-50 relative border-t border-cream-400/60">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="why-vennila" className="py-14 sm:py-20 lg:py-24 bg-cream-50 relative border-t border-cream-400/60 overflow-hidden">
+      <div className="container-luxury px-4 sm:px-6 lg:px-8">
         {/* Section Title & Editorial Statement */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-3xl mx-auto space-y-4 mb-20"
+          className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4 mb-10 sm:mb-14 lg:mb-20"
         >
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400 block">
+          <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-gold-400 block">
             WHY VENNILA
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-900 leading-tight">
+          <h2 className="font-serif fluid-section-title font-bold text-charcoal-900">
             Built on Quality.<br />
             <span className="italic font-serif text-gold-400">Driven by Detail. Created to Last.</span>
           </h2>
@@ -90,7 +90,7 @@ export const WhyVennila: React.FC = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8"
         >
           {whyFeatures.map((item) => {
             const Icon = item.icon;
@@ -99,22 +99,22 @@ export const WhyVennila: React.FC = () => {
                 key={item.num}
                 variants={cardVariants}
                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                className="bg-white p-8 rounded-2xl border border-cream-400 shadow-sm luxury-card-glow transition-all duration-300 relative group overflow-hidden"
+                className="bg-white p-6 sm:p-8 rounded-2xl border border-cream-400 shadow-sm luxury-card-glow transition-all duration-300 relative group overflow-hidden"
               >
                 {/* Gold Gradient Top Hover Bar */}
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                 {/* Gold Number Outline Accent */}
-                <span className="absolute top-4 right-6 font-serif text-4xl font-bold text-cream-400/50 group-hover:text-gold-400/30 transition-colors">
+                <span className="absolute top-4 right-5 sm:right-6 font-serif text-3xl sm:text-4xl font-bold text-cream-400/50 group-hover:text-gold-400/30 transition-colors">
                   {item.num}
                 </span>
 
-                <div className="space-y-4 relative z-10">
+                <div className="space-y-3.5 sm:space-y-4 relative z-10">
                   <div className="w-12 h-12 rounded-xl bg-cream-100 border border-gold-400/30 flex items-center justify-center group-hover:bg-gold-400 transition-colors duration-300 shadow-sm">
                     <Icon className="w-6 h-6 text-gold-400 group-hover:text-white transition-colors duration-300" />
                   </div>
 
-                  <h3 className="font-serif text-xl font-bold text-charcoal-900 group-hover:text-gold-500 transition-colors">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-charcoal-900 group-hover:text-gold-500 transition-colors">
                     {item.title}
                   </h3>
 

@@ -7,14 +7,45 @@ import { CostEstimatorForm } from '@/components/CostEstimatorForm';
 import { ContactSection } from '@/components/ContactSection';
 
 export const metadata = {
-  title: 'Vennila Construction | Premium Home & Villa Construction',
-  description: 'Vennila Construction delivers premium residential, villa, commercial and turnkey construction solutions with a focus on quality, craftsmanship and transparent execution.',
-  keywords: 'Vennila Construction, home construction, villa construction, residential construction, turnkey construction, commercial construction, house builders',
+  title: 'Construction Company in Chennai | Vennila Construction',
+  description:
+    'Vennila Construction offers house construction, luxury villas, turnkey building solutions, home renovation and interior design services in Chennai, Tamil Nadu.',
+  keywords: [
+    'Construction company in Chennai',
+    'Builders in Chennai',
+    'House construction in Chennai',
+    'Residential construction Chennai',
+    'Luxury villa construction Chennai',
+    'Building contractors in Chennai',
+    'Turnkey construction Chennai',
+    'Home renovation Chennai',
+    'Interior design Chennai',
+    'Civil contractors in Chennai',
+    'Construction services in Tamil Nadu',
+    'Custom home builders in Chennai',
+  ],
   openGraph: {
-    title: 'Vennila Construction | Premium Home & Villa Construction',
-    description: 'Vennila Construction delivers premium residential, villa, commercial and turnkey construction solutions.',
+    title: 'Construction Company in Chennai | Vennila Construction',
+    description:
+      'Vennila Construction offers house construction, luxury villas, turnkey building solutions, home renovation and interior design services in Chennai, Tamil Nadu.',
+    url: 'https://www.vennilaconstruction.com',
+    siteName: 'Vennila Construction',
+    locale: 'en_IN',
+    type: 'website',
+    images: [
+      {
+        url: '/Logo.jpg',
+        alt: 'Vennila Construction - Construction Company in Chennai',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Construction Company in Chennai | Vennila Construction',
+    description:
+      'Vennila Construction offers house construction, luxury villas, turnkey building solutions, home renovation and interior design services in Chennai, Tamil Nadu.',
     images: ['/Logo.jpg'],
-  }
+  },
 };
 
 export default function HomePage() {

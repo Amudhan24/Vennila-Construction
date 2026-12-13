@@ -52,20 +52,20 @@ export const ProcessTimeline: React.FC = () => {
   ];
 
   return (
-    <section id="process" className="py-24 bg-cream-50 relative border-t border-cream-400/60 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="process" className="py-14 sm:py-20 lg:py-24 bg-cream-50 relative border-t border-cream-400/60 overflow-hidden">
+      <div className="container-luxury px-4 sm:px-6 lg:px-8">
         {/* Section Title */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-3xl mx-auto space-y-3 mb-16"
+          className="text-center max-w-3xl mx-auto space-y-2.5 sm:space-y-3 mb-10 sm:mb-14 lg:mb-16"
         >
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400 block">
+          <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-gold-400 block">
             OUR PROCESS
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-900 leading-tight">
+          <h2 className="font-serif fluid-section-title font-bold text-charcoal-900">
             From Vision To Reality
           </h2>
           <p className="text-sm sm:text-base text-charcoal-800/80">
@@ -75,14 +75,14 @@ export const ProcessTimeline: React.FC = () => {
         </motion.div>
 
         {/* Process Timeline Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* Step Selector Buttons */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 space-y-3"
+            className="lg:col-span-5 space-y-2.5 sm:space-y-3"
           >
             {steps.map((step, idx) => {
               const isCurrent = activeStep === idx + 1;
@@ -90,15 +90,15 @@ export const ProcessTimeline: React.FC = () => {
                 <button
                   key={step.num}
                   onClick={() => setActiveStep(idx + 1)}
-                  className={`w-full text-left p-4 sm:p-5 rounded-xl border transition-all duration-300 flex items-center justify-between group transform hover:-translate-y-0.5 ${
+                  className={`w-full min-h-[54px] text-left p-3.5 sm:p-4 lg:p-5 rounded-xl border transition-all duration-300 flex items-center justify-between gap-2 group transform hover:-translate-y-0.5 ${
                     isCurrent
                       ? 'bg-charcoal-900 border-gold-400 text-white shadow-luxury'
                       : 'bg-white border-cream-400 text-charcoal-900 hover:border-gold-400/60 hover:bg-cream-100'
                   }`}
                 >
-                  <div className="flex items-center space-x-4">
+                  <div className="flex items-center space-x-3 sm:space-x-4 min-w-0">
                     <span
-                      className={`font-serif text-lg font-bold px-2.5 py-1 rounded-lg transition-colors duration-300 ${
+                      className={`font-serif text-base sm:text-lg font-bold px-2.5 py-1 rounded-lg transition-colors duration-300 flex-shrink-0 ${
                         isCurrent
                           ? 'bg-gold-400 text-white shadow'
                           : 'bg-cream-200 text-charcoal-900 group-hover:bg-gold-400 group-hover:text-white'
@@ -106,12 +106,12 @@ export const ProcessTimeline: React.FC = () => {
                     >
                       {step.num}
                     </span>
-                    <span className="font-serif text-lg font-semibold tracking-wide">
+                    <span className="font-serif text-base sm:text-lg font-semibold tracking-wide truncate">
                       {step.title}
                     </span>
                   </div>
                   <span
-                    className={`text-xs font-semibold uppercase tracking-wider transition-colors duration-300 ${
+                    className={`text-[11px] sm:text-xs font-semibold uppercase tracking-wider transition-colors duration-300 flex-shrink-0 ${
                       isCurrent ? 'text-gold-400' : 'text-charcoal-800/60'
                     }`}
                   >
@@ -137,30 +137,30 @@ export const ProcessTimeline: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="bg-white rounded-2xl border border-cream-400 p-8 sm:p-10 shadow-luxury space-y-6 relative overflow-hidden"
+                className="bg-white rounded-2xl border border-cream-400 p-5 sm:p-8 lg:p-10 shadow-luxury space-y-5 sm:space-y-6 relative overflow-hidden"
               >
                 {/* Gold Top Accent Line */}
                 <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600" />
 
-                <div className="flex items-center justify-between border-b border-cream-400 pb-6 pt-2">
-                  <div>
+                <div className="flex items-center justify-between gap-4 border-b border-cream-400 pb-5 sm:pb-6 pt-2">
+                  <div className="min-w-0">
                     <span className="text-xs uppercase font-semibold tracking-[0.2em] text-gold-400 block mb-1">
                       PHASE {steps[activeStep - 1].num} OF 07
                     </span>
-                    <h3 className="font-serif text-3xl font-bold text-charcoal-900">
+                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-900">
                       {steps[activeStep - 1].title}
                     </h3>
                   </div>
-                  <div className="w-16 h-16 rounded-2xl bg-cream-100 border border-gold-400/40 flex items-center justify-center font-serif text-2xl font-bold text-gold-400 shadow-sm">
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-cream-100 border border-gold-400/40 flex items-center justify-center font-serif text-xl sm:text-2xl font-bold text-gold-400 shadow-sm flex-shrink-0">
                     {steps[activeStep - 1].num}
                   </div>
                 </div>
 
                 <div className="space-y-4">
-                  <p className="text-base sm:text-lg text-charcoal-900 font-medium leading-relaxed">
+                  <p className="text-sm sm:text-base lg:text-lg text-charcoal-900 font-medium leading-relaxed">
                     {steps[activeStep - 1].desc}
                   </p>
-                  <div className="p-5 rounded-xl bg-cream-100 border border-cream-400/80 text-xs sm:text-sm text-charcoal-800/90 leading-relaxed shadow-sm">
+                  <div className="p-4 sm:p-5 rounded-xl bg-cream-100 border border-cream-400/80 text-xs sm:text-sm text-charcoal-800/90 leading-relaxed shadow-sm">
                     <strong className="text-charcoal-900 font-semibold block mb-1.5 uppercase tracking-wider text-xs">
                       Execution Protocol:
                     </strong>
@@ -169,7 +169,7 @@ export const ProcessTimeline: React.FC = () => {
                 </div>
 
                 {/* Progress Line */}
-                <div className="pt-4">
+                <div className="pt-2 sm:pt-4">
                   <div className="flex items-center justify-between text-xs text-charcoal-800/70 font-semibold mb-2">
                     <span>Overall Project Workflow</span>
                     <span className="text-gold-500 font-bold">{Math.round((activeStep / 7) * 100)}% Complete</span>

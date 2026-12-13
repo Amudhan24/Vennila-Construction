@@ -28,20 +28,20 @@ export const QualityStandards: React.FC = () => {
   };
 
   return (
-    <section className="py-24 bg-cream-50 border-t border-cream-400/60 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-14 sm:py-20 lg:py-24 bg-cream-50 border-t border-cream-400/60 relative overflow-hidden">
+      <div className="container-luxury px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-3xl mx-auto space-y-3 mb-16"
+          className="text-center max-w-3xl mx-auto space-y-2.5 sm:space-y-3 mb-10 sm:mb-14 lg:mb-16"
         >
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400 block">
+          <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-gold-400 block">
             QUALITY ASSURANCE
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-900 leading-tight">
+          <h2 className="font-serif fluid-section-title font-bold text-charcoal-900">
             QUALITY IS NOT AN AFTERTHOUGHT.<br />
             <span className="italic font-serif text-gold-400">It is built into every stage of the process.</span>
           </h2>
@@ -54,7 +54,7 @@ export const QualityStandards: React.FC = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
         >
           {QUALITY_CHECKPOINTS.map((qp, idx) => {
             const isSelected = activeCheck === idx;
@@ -64,7 +64,7 @@ export const QualityStandards: React.FC = () => {
                 variants={itemVariants}
                 whileHover={{ y: -6, transition: { duration: 0.25 } }}
                 onClick={() => setActiveCheck(idx)}
-                className={`p-6 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden ${
+                className={`p-5 sm:p-6 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden ${
                   isSelected
                     ? 'bg-white border-gold-400 shadow-luxury ring-1 ring-gold-400/30'
                     : 'bg-white/80 border-cream-400 hover:border-gold-400/60 hover:bg-white luxury-card-glow'
@@ -98,20 +98,20 @@ export const QualityStandards: React.FC = () => {
 
                 <div className="mt-4 pt-3 border-t border-cream-400/50 flex items-center justify-between text-[11px] text-charcoal-800/60 font-semibold uppercase">
                   <span>Inspection Protocol Verified</span>
-                  <span className="w-2 h-2 rounded-full bg-gold-400 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-gold-400 animate-pulse flex-shrink-0" />
                 </div>
               </motion.div>
             );
           })}
         </motion.div>
 
-        {/* Quality Banner Note with motion */}
+        {/* Quality Banner Note */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.3 }}
-          className="mt-12 p-6 rounded-2xl bg-white border border-cream-400 shadow-sm flex items-center space-x-4 max-w-2xl mx-auto luxury-card-glow"
+          className="mt-10 sm:mt-12 p-5 sm:p-6 rounded-2xl bg-white border border-cream-400 shadow-sm flex flex-col xs:flex-row items-start xs:items-center gap-4 max-w-2xl mx-auto luxury-card-glow"
         >
           <div className="w-12 h-12 rounded-xl bg-gold-50 border border-gold-400/30 flex items-center justify-center flex-shrink-0">
             <Award className="w-6 h-6 text-gold-500" />

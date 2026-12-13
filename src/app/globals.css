@@ -9,6 +9,14 @@
   --font-inter: 'Inter', sans-serif;
   --bg-cream: #FAF9F6;
   --gold-accent: #C89B3C;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
@@ -16,12 +24,24 @@ html {
   font-family: var(--font-inter);
   background-color: #FAF9F6;
   color: #171717;
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background-color: #FAF9F6;
   color: #171717;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+  min-height: 100svh;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
 }
 
 ::selection {
@@ -45,6 +65,67 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #946B1F;
+}
+
+/* Fluid Typography & Responsive Layout Helpers */
+@layer utilities {
+  .fluid-hero-title {
+    font-size: clamp(1.3125rem, 2.7vw + 0.55rem, 4.25rem);
+    line-height: 1.12;
+  }
+
+  .fluid-section-title {
+    font-size: clamp(1.55rem, 2.6vw + 0.7rem, 3.5rem);
+    line-height: 1.16;
+  }
+
+  .fluid-page-title {
+    font-size: clamp(1.75rem, 3.2vw + 0.75rem, 4rem);
+    line-height: 1.14;
+  }
+
+  .fluid-card-title {
+    font-size: clamp(1.125rem, 1vw + 0.85rem, 1.5rem);
+    line-height: 1.28;
+  }
+
+  .fluid-body {
+    font-size: clamp(0.875rem, 0.35vw + 0.78rem, 1.125rem);
+    line-height: 1.65;
+  }
+
+  .container-luxury {
+    width: 100%;
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (min-width: 1920px) {
+    .container-luxury {
+      max-width: 92rem;
+    }
+  }
+
+  @media (min-width: 2560px) {
+    .container-luxury {
+      max-width: 112rem;
+    }
+  }
+
+  @media (min-width: 3840px) {
+    .container-luxury {
+      max-width: 138rem;
+    }
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
 }
 
 /* Glassmorphism Header */
@@ -155,4 +236,3 @@ body {
 .animate-scroll-rtl:hover {
   animation-play-state: paused;
 }
-

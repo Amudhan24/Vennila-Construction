@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function GalleryPage() {
   return (
-    <main className="pt-24 pb-20 bg-cream-100 min-h-screen">
+    <main className="pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-20 bg-cream-100 min-h-screen">
       <GallerySection variant="grid" />
     </main>
   );

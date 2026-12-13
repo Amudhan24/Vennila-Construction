@@ -2,7 +2,6 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ShieldCheck, Award, Users, Sparkles, Compass, HeartHandshake, ArrowRight } from 'lucide-react';
-import { COMPANY_INFO } from '@/data/companyData';
 
 export const metadata = {
   title: 'About Vennila Construction | Quality & Craftsmanship',
@@ -20,42 +19,45 @@ export default function AboutPage() {
   ];
 
   return (
-    <main className="pt-28 pb-20 bg-cream-100 min-h-screen">
+    <main className="pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-20 bg-cream-100 min-h-screen">
       {/* About Hero */}
-      <section className="bg-cream-50 py-16 border-b border-cream-400">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400 block">
+      <section className="bg-cream-50 py-12 sm:py-16 border-b border-cream-400">
+        <div className="container-luxury px-4 sm:px-6 lg:px-8 text-center space-y-3 sm:space-y-4">
+          <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-gold-400 block">
             ABOUT VENNILA CONSTRUCTION
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal-900">
+          <h1 className="font-serif fluid-page-title font-bold text-charcoal-900">
             BUILDING MORE THAN STRUCTURES.
           </h1>
-          <p className="text-base sm:text-lg text-charcoal-800/80 max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base lg:text-lg text-charcoal-800/80 max-w-2xl mx-auto">
             Creating enduring residential and commercial legacies built on structural excellence, refined design, and uncompromising craftsmanship.
           </p>
         </div>
       </section>
 
       {/* Story & Philosophy */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="py-12 sm:py-16 lg:py-20">
+        <div className="container-luxury px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
             <div className="lg:col-span-6 relative">
-              <div className="relative h-[480px] w-full rounded-xl overflow-hidden border border-cream-400 shadow-luxury bg-white p-3">
-                <Image
-                  src="/images/3.jpeg"
-                  alt="Vennila Construction Story & Craftsmanship"
-                  fill
-                  className="object-cover rounded"
-                />
+              <div className="relative h-64 xs:h-72 sm:h-96 lg:h-[480px] w-full rounded-xl overflow-hidden border border-cream-400 shadow-luxury bg-white p-2 sm:p-3">
+                <div className="relative w-full h-full rounded overflow-hidden">
+                  <Image
+                    src="/images/3.jpeg"
+                    alt="Vennila Construction Story & Craftsmanship"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-6 space-y-6">
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6">
               <span className="text-xs font-semibold uppercase tracking-widest text-gold-400 block">
-                OUR STORY & PHILOSOPHY
+                OUR STORY &amp; PHILOSOPHY
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900 leading-tight">
+              <h2 className="font-serif fluid-section-title font-bold text-charcoal-900">
                 Building With Purpose. Creating Spaces That Last.
               </h2>
               <div className="w-16 h-1 bg-gold-gradient rounded-full" />
@@ -75,26 +77,24 @@ export default function AboutPage() {
         </div>
       </section>
 
-
-
       {/* Our Core Values */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
+      <section className="py-12 sm:py-16 lg:py-20">
+        <div className="container-luxury px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-14 lg:mb-16">
             <span className="text-xs font-semibold uppercase tracking-widest text-gold-400 block">
               GUIDING PRINCIPLES
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-charcoal-900">
+            <h2 className="font-serif fluid-section-title font-bold text-charcoal-900">
               OUR CORE VALUES
             </h2>
             <div className="w-16 h-1 bg-gold-gradient mx-auto rounded-full" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
             {values.map((v, i) => {
               const Icon = v.icon;
               return (
-                <div key={i} className="bg-white p-8 rounded-xl border border-cream-400 shadow-sm space-y-4">
+                <div key={i} className="bg-white p-6 sm:p-8 rounded-xl border border-cream-400 shadow-sm space-y-4">
                   <div className="w-12 h-12 rounded-lg bg-cream-100 border border-gold-400/30 flex items-center justify-center">
                     <Icon className="w-6 h-6 text-gold-400" />
                   </div>
@@ -105,10 +105,10 @@ export default function AboutPage() {
             })}
           </div>
 
-          <div className="mt-16 text-center">
+          <div className="mt-10 sm:mt-16 text-center">
             <Link
               href="/#consultation"
-              className="inline-flex items-center space-x-3 bg-gold-400 hover:bg-gold-500 text-white font-semibold uppercase tracking-wider text-xs sm:text-sm px-8 py-4 rounded shadow-md"
+              className="inline-flex items-center justify-center space-x-3 min-h-[48px] bg-gold-400 hover:bg-gold-500 text-white font-semibold uppercase tracking-wider text-xs sm:text-sm px-8 py-4 rounded-xl shadow-md w-full xs:w-auto"
             >
               <span>Work With Our Team</span>
               <ArrowRight className="w-4 h-4" />
