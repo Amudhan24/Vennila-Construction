@@ -42,8 +42,7 @@ async function deliverToWebhook(webhookUrl: string, payload: NormalizedConsultat
   }
 }
 
-async function deliverViaResend(apiKey: string, payload: NormalizedConsultationPayload) {
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'Vennila Construction <onboarding@resend.dev>';
+function buildEnquirySummary(payload: NormalizedConsultationPayload) {
   const subject = `New Chennai Construction Enquiry: ${payload.projectType} (${payload.builtUpAreaSqFt} sq.ft)`;
   const textBody = [
     `Full Name: ${payload.fullName}`,
@@ -56,6 +55,13 @@ async function deliverViaResend(apiKey: string, payload: NormalizedConsultationP
     `Project Notes: ${payload.projectNotes || 'None'}`,
     `Consent Given: Yes`,
   ].join('\n');
+
+  return { subject, textBody };
+}
+
+async function deliverViaResend(apiKey: string, payload: NormalizedConsultationPayload) {
+  const fromEmail = process.env.RESEND_FROM_EMAIL || 'Vennila Construction <onboarding@resend.dev>';
+  const { subject, textBody } = buildEnquirySummary(payload);
 
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -74,6 +80,36 @@ async function deliverViaResend(apiKey: string, payload: NormalizedConsultationP
 
   if (!response.ok) {
     throw new Error(`Resend responded with HTTP ${response.status}`);
+  }
+}
+
+async function deliverViaWeb3Forms(accessKey: string, payload: NormalizedConsultationPayload) {
+  const { subject, textBody } = buildEnquirySummary(payload);
+
+  const response = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify({
+      access_key: accessKey,
+      subject,
+      from_name: 'Vennila Construction Website',
+      name: payload.fullName,
+      phone: payload.mobileNumber,
+      email: payload.emailAddress || COMPANY_INFO.email,
+      location: payload.projectLocation,
+      project_type: payload.projectType,
+      built_up_area_sqft: payload.builtUpAreaSqFt,
+      estimated_budget: payload.estimatedRangeText,
+      message: textBody,
+    }),
+  });
+
+  const result = (await response.json().catch(() => null)) as { success?: boolean } | null;
+  if (!response.ok || !result?.success) {
+    throw new Error(`Web3Forms responded with HTTP ${response.status}`);
   }
 }
 
@@ -126,9 +162,10 @@ export async function POST(request: NextRequest) {
 
   const webhookUrl = process.env.CONSULTATION_WEBHOOK_URL?.trim();
   const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
 
-  if (!webhookUrl && !resendApiKey) {
-    console.warn('[consultation] Submission rejected: neither CONSULTATION_WEBHOOK_URL nor RESEND_API_KEY is configured.');
+  if (!webhookUrl && !resendApiKey && !web3formsKey) {
+    console.warn('[consultation] Submission rejected: no delivery env var (CONSULTATION_WEBHOOK_URL, RESEND_API_KEY, WEB3FORMS_ACCESS_KEY) is configured.');
     return NextResponse.json(
       {
         ok: false,
@@ -144,6 +181,8 @@ export async function POST(request: NextRequest) {
       await deliverToWebhook(webhookUrl, payload);
     } else if (resendApiKey) {
       await deliverViaResend(resendApiKey, payload);
+    } else if (web3formsKey) {
+      await deliverViaWeb3Forms(web3formsKey, payload);
     }
 
     recentSubmissions.set(signature, now);
